@@ -1,0 +1,93 @@
+header, section {
+    background-color: #ffffff;
+    padding: 18px 22px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+}
+
+.info {
+    display: flex;
+    flex-direction: row-reverse;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.info img {
+    width: 130px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 8px;
+}
+
+.info p {
+    margin: 10px 0;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    border: 1px solid #cbd5e1;
+    padding: 10px;
+    text-align: left;
+}
+
+th {
+    background-color: #1c7ed6;
+    color: #ffffff;
+}
+
+tr:nth-child(even) {
+    background-color: #f8fafc;
+}
+
+dt {
+    margin-top: 10px;
+    color: #0b5394;
+}
+
+form label {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #0b5394;
+}
+
+form input, form textarea {
+    width: 100%;
+    padding: 8px;
+    margin-top: 4px;
+    box-sizing: border-box;
+    border: 1px solid #94a3b8;
+    border-radius: 4px;
+    background-color: #f8fafc;
+}
+
+form button {
+    margin-top: 12px;
+    padding: 10px 22px;
+    font-size: 16px;
+    background-color: #1c7ed6;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+form button:hover {
+    background-color: #0b5394;
+}
+
+@media (max-width: 600px) {
+    .info {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .info img {
+        border-radius: 50%;
+        margin-bottom: 12px;
+    }
+}

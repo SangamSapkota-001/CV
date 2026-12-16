@@ -1,0 +1,117 @@
+
+<!DOCTYPE html>
+ <!--Write a program for html /js: make 6 paragraph with some text
+    for 2 paragraph make same class "para-1"and 1 paragraph make class "para-2" 
+    for 2 paragraph make 2 diffrent ids "para-3" and "para-4" and last paragarph as it is 
+    add 5 buttons as button-1, button-2, button-3, button-4, button-5
+    change styles of para-1 , para-2 using getElementsByClassName and change styles of para-3, para-4 using getElementById and last paragraph using querySelector
+    -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Change Paragraph Styles with JavaScript</title>
+  <style>
+    body {
+      font-family: Georgia, serif;
+      max-width: 640px;
+      margin: 32px auto;
+      padding: 0 16px;
+      line-height: 1.6;
+    }
+    p {
+      padding: 8px 12px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+    button {
+      padding: 8px 14px;
+      font-size: 14px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>DOM Selector Practice</h2>
+
+  <div id="content">
+    <!-- 2 paragraphs with the same class "para-1" -->
+    <p class="para-1">Paragraph 1: This paragraph has the class para-1.</p>
+    <p class="para-1">Paragraph 2: This paragraph also has the class para-1.</p>
+
+    <!-- 1 paragraph with class "para-2" -->
+    <p class="para-2">Paragraph 3: This paragraph has the class para-2.</p>
+
+    <!-- 2 paragraphs with different ids -->
+    <p id="para-3">Paragraph 4: This paragraph has the id para-3.</p>
+    <p id="para-4">Paragraph 5: This paragraph has the id para-4.</p>
+
+    <!-- last paragraph: no class, no id -->
+    <p>Paragraph 6: This paragraph has no class and no id.</p>
+  </div>
+
+  <!-- 5 buttons -->
+  <div class="buttons">
+    <button id="button-1">button-1</button>
+    <button id="button-2">button-2</button>
+    <button id="button-3">button-3</button>
+    <button id="button-4">button-4</button>
+    <button id="button-5">button-5</button>
+  </div>
+
+  <script>
+    // button-1: style "para-1" using getElementsByClassName
+    document.getElementById("button-1").addEventListener("click", function () {
+      var items = document.getElementsByClassName("para-1"); // HTMLCollection
+      for (var i = 0; i < items.length; i++) {
+        items[i].style.color = "white";
+        items[i].style.backgroundColor = "#2563eb";
+        items[i].style.fontSize = "20px";
+      }
+    });
+
+    // button-2: style "para-2" using getElementsByClassName
+    document.getElementById("button-2").addEventListener("click", function () {
+      var items = document.getElementsByClassName("para-2");
+      for (var i = 0; i < items.length; i++) {
+        items[i].style.color = "#7c2d12";
+        items[i].style.backgroundColor = "#fed7aa";
+        items[i].style.fontStyle = "italic";
+      }
+    });
+
+    // button-3: style "para-3" using getElementById
+    document.getElementById("button-3").addEventListener("click", function () {
+      var p = document.getElementById("para-3");
+      p.style.color = "white";
+      p.style.backgroundColor = "#16a34a";
+      p.style.fontWeight = "bold";
+    });
+
+    // button-4: style "para-4" using getElementById
+    document.getElementById("button-4").addEventListener("click", function () {
+      var p = document.getElementById("para-4");
+      p.style.color = "#581c87";
+      p.style.backgroundColor = "#e9d5ff";
+      p.style.textDecoration = "underline";
+    });
+
+    // button-5: style the last paragraph using querySelector
+    document.getElementById("button-5").addEventListener("click", function () {
+      var p = document.querySelector("#content p:last-child");
+      p.style.color = "white";
+      p.style.backgroundColor = "#dc2626";
+      p.style.textAlign = "center";
+      p.style.letterSpacing = "1px";
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>26 JavaScript DOM Basics — Complete Guide</title>
+  <style>
+    body {
+      font-family: system-ui, -apple-system, sans-serif;
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+      line-height: 1.5;
+      background: #f9fafb;
+      color: #111827;
+    }
+    section {
+      background: #ffffff;
+      border: 1px solid #e5e7eb;
+      border-radius: 8px;
+      padding: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+    h2 {
+      margin-top: 0;
+      font-size: 1.1rem;
+      color: #1d4ed8;
+    }
+    button {
+      padding: 6px 12px;
+      cursor: pointer;
+    }
+    input {
+      padding: 6px;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>DOM Basics: All 26 Interactive Segments</h1>
+  <p id="status22">Loading status...</p>
+
+  <!-- SEGMENT 1: Change Text -->
+  <section>
+    <h2>1. Change Text</h2>
+    <p id="demo1">Hello</p>
+    <button onclick="changeText1()">Click</button>
+  </section>
+
+  <!-- SEGMENT 2: Change Color -->
+  <section>
+    <h2>2. Change Color</h2>
+    <p id="demo2">Hello</p>
+    <button onclick="changeColor2()">Click</button>
+  </section>
+
+  <!-- SEGMENT 3: Show Date -->
+  <section>
+    <h2>3. Show Date</h2>
+    <p id="demo3">Hello</p>
+    <button onclick="showDate3()">Click</button>
+  </section>
+
+  <!-- SEGMENT 4: Read Text from HTML -->
+  <section>
+    <h2>4. Read Text from HTML (Check Browser Console)</h2>
+    <p id="msg4">Welcome Students</p>
+    <button onclick="readText4()">Read Text</button>
+  </section>
+
+  <!-- SEGMENT 5: Change Multiple Elements (ANSWERED WITH FOR LOOP) -->
+  <section id="sec5">
+    <h2>5. Change Multiple Elements (Solved with for loop)</h2>
+    <p>Paragraph 1</p>
+    <p>Paragraph 2</p>
+    <p>Paragraph 3</p>
+    <p>Paragraph 4</p>
+    <p>Paragraph 5</p>
+    <p>Paragraph 6</p>
+    <button onclick="changeAll5()">Change All Colors</button>
+  </section>
+
+  <!-- SEGMENT 6: Class Selector Practice (ANSWERED WITH FOR LOOP) -->
+  <section>
+    <h2>6. Class Selector Practice (Solved with for loop)</h2>
+    <p class="note">Note 1</p>
+    <p class="note">Note 2</p>
+    <p class="note">Note 3</p>
+    <p class="note">Note 4</p>
+    <p class="note">Note 5</p>
+    <button onclick="highlight6()">Highlight & Resize</button>
+  </section>
+
+  <!-- SEGMENT 7: querySelector vs querySelectorAll -->
+  <section id="sec7">
+    <h2>7. querySelector vs querySelectorAll</h2>
+    <p class="item">Original Text 1</p>
+    <p class="item">Original Text 2</p>
+    <p class="item">Original Text 3</p>
+    <p id="single-item">Single ID Item</p>
+    <p>Leave me alone</p>
+    <button onclick="changeFirst7()">Change First .item (querySelector)</button>
+    <button onclick="changeAll7()">Change All .item (querySelectorAll)</button>
+    <button onclick="changeById7()">Change #single-item</button>
+  </section>
+
+  <!-- SEGMENT 8: Show / Hide Element -->
+  <section>
+    <h2>8. Hide Element</h2>
+    <p id="text8">This is visible</p>
+    <button onclick="hideText8()">Hide</button>
+  </section>
+
+  <!-- SEGMENT 9: Toggle Visibility -->
+  <section>
+    <h2>9. Toggle Visibility</h2>
+    <p id="box9">Toggle Me</p>
+    <button onclick="toggleBox9()">Toggle</button>
+  </section>
+
+  <!-- SEGMENT 10: Change Image Source -->
+  <section>
+    <h2>10. Change Image Source</h2>
+    <img id="pic10" src="https://via.placeholder.com/100/fde047/000000?text=Smiley" width="100" alt="Status face" />
+    <br><br>
+    <button onclick="changeImage10()">Change Image</button>
+  </section>
+
+  <!-- SEGMENT 11: Create Element Dynamically -->
+  <section id="sec11">
+    <h2>11. Create Element Dynamically</h2>
+    <button onclick="addPara11()">Add Paragraph</button>
+  </section>
+
+  <!-- SEGMENT 12: Remove Element -->
+  <section>
+    <h2>12. Remove Element</h2>
+    <p id="removeMe12">Remove this text</p>
+    <button onclick="removeText12()">Remove</button>
+  </section>
+
+  <!-- SEGMENT 13: Input -> Output -->
+  <section>
+    <h2>13. Input &rarr; Output</h2>
+    <input type="text" id="name12" placeholder="Enter name" />
+    <p id="output13"></p>
+  </section>
+
+  <!-- SEGMENT 14: Events (Inline + addEventListener) -->
+  <section>
+    <h2>14. Multiple Click Handlers on One Button</h2>
+    <button id="btn14" onclick="alert('Inline HTML Alert!')">Click Me</button>
+  </section>
+
+  <!-- SEGMENT 15: Button Click Counter -->
+  <section>
+    <h2>15. Button Click Counter</h2>
+    <button id="btn15">Click Me</button>
+    <p id="count15">0</p>
+  </section>
+
+  <!-- SEGMENT 16: Change Text on Mouse Over -->
+  <section>
+    <h2>16. Change Text on Mouse Over</h2>
+    <p id="msg16">Hover over me</p>
+  </section>
+
+  <!-- SEGMENT 17: Restore Text on Mouse Out -->
+  <section>
+    <h2>17. Restore Text on Mouse Out</h2>
+    <div onmouseover="mOver17(this)" onmouseout="mOut17(this)" style="padding:10px; background:#e0e7ff; display:inline-block;">
+      Mouse Over Me
+    </div>
+  </section>
+
+  <!-- SEGMENT 18: Change Color on Double Click -->
+  <section>
+    <h2>18. Change Color on Double Click</h2>
+    <p id="box18" style="user-select:none; cursor:pointer;">Double Click Me</p>
+  </section>
+
+  <!-- SEGMENT 19: Input Typing Event -->
+  <section>
+    <h2>19. Input Typing Event</h2>
+    <input type="text" id="name19" placeholder="Type anything..." />
+    <p id="output19"></p>
+  </section>
+
+  <!-- SEGMENT 20: Change Text to Uppercase -->
+  <section>
+    <h2>20. Change Text to Uppercase</h2>
+    <input type="text" id="name20" placeholder="Type lowercase..." />
+    <p id="output20"></p>
+  </section>
+
+  <!-- SEGMENT 21: Disable Button After Click -->
+  <section>
+    <h2>21. Disable Button After Click</h2>
+    <button id="submit21">Submit</button>
+  </section>
+
+  <!-- SEGMENT 22: Page Load Event -->
+  <section>
+    <h2>22. Page Load Event</h2>
+    <p><em>(See top banner: it updated automatically when the window loaded)</em></p>
+  </section>
+
+  <!-- SEGMENT 23: Focus & Blur -->
+  <section>
+    <h2>23. Focus &amp; Blur</h2>
+    <input type="text" id="field23" placeholder="Click inside, then outside" />
+  </section>
+
+  <!-- SEGMENT 24: Prevent Default Action -->
+  <section>
+    <h2>24. Prevent Default Form Submission</h2>
+    <form id="myForm24">
+      <input type="text" placeholder="Type and hit Submit" required />
+      <button type="submit">Submit</button>
+    </form>
+  </section>
+
+  <!-- SEGMENT 25: Keyboard Event -->
+  <section>
+    <h2>25. Global Keyboard Event</h2>
+    <p id="keyOutput25">Press any key on your keyboard...</p>
+  </section>
+
+  <!-- SEGMENT 26: One Element, Multiple Events -->
+  <section>
+    <h2>26. One Button, Multiple Events</h2>
+    <button id="btn26">Hover, Click, or Leave Me</button>
+    <p id="log26">Status: Waiting...</p>
+  </section>
+
+
+  <!-- =========================================================
+       JAVASCRIPT LOGIC FOR ALL 26 SEGMENTS
+  ========================================================== -->
+  <script>
+    // 1. Change Text
+    function changeText1() {
+      let para = document.getElementById("demo1");
+      console.log(para);
+      para.innerHTML = "New Text Changed";
+    }
+
+    // 2. Change Color
+    function changeColor2() {
+      let para = document.getElementById("demo2");
+      para.style.color = "red";
+    }
+
+    // 3. Show Date
+    function showDate3() {
+      document.getElementById("demo3").innerHTML = Date();
+    }
+
+    // 4. Read Text from HTML
+    function readText4() {
+      console.log(document.getElementById("msg4").innerHTML);
+      alert("Logged to console: " + document.getElementById("msg4").innerHTML);
+    }
+
+    // 5. Change Multiple Elements (ANSWERED: Using a for loop)
+    function changeAll5() {
+      // Scoped to #sec5 so it only affects Segment 5's paragraphs
+      let items = document.getElementById("sec5").getElementsByTagName("p");
+      for (let i = 0; i < items.length; i++) {
+        items[i].style.color = "blue";
+      }
+    }
+
+    // 6. Class Selector Practice (ANSWERED: Using a for loop)
+    function highlight6() {
+      let notes = document.getElementsByClassName("note");
+      for (let i = 0; i < notes.length; i++) {
+        notes[i].style.backgroundColor = "yellow";
+        notes[i].style.fontSize = "22px";
+      }
+    }
+
+    // 7. querySelector vs querySelectorAll
+    function changeFirst7() {
+      // Selects ONLY the first element matching '.item'
+      document.querySelector("#sec7 .item").innerHTML = "Updated First Item Only";
+    }
+
+    function changeAll7() {
+      // Selects ALL elements matching '.item'
+      const allItems = document.querySelectorAll("#sec7 .item");
+      allItems.forEach((element, index) => {
+        element.textContent = `Updated Text ${index + 1}`;
+      });
+    }
+
+    function changeById7() {
+      document.querySelector("#single-item").innerHTML = "Updated by ID";
+    }
+
+    // 8. Hide Element
+    function hideText8() {
+      document.getElementById("text8").style.display = "none";
+    }
+
+    // 9. Toggle Visibility
+    function toggleBox9() {
+      let box = document.getElementById("box9");
+      if (box.style.display === "none") {
+        box.style.display = "block";
+      } else {
+        box.style.display = "none";
+      }
+    }
+
+    // 10. Change Image Source
+    function changeImage10() {
+      document.getElementById("pic10").src =
+        "https://via.placeholder.com/100/93c5fd/000000?text=Sad";
+    }
+
+    // 11. Create Element Dynamically
+    function addPara11() {
+      let p = document.createElement("p");
+      p.innerHTML = "New Paragraph Added";
+      document.getElementById("sec11").appendChild(p);
+    }
+
+    // 12. Remove Element
+    function removeText12() {
+      let el = document.getElementById("removeMe12");
+      if (el) el.remove(); // Guard prevents error if clicked twice
+    }
+
+    // 13. Input -> Output
+    document.getElementById("name13").addEventListener("input", function () {
+      document.getElementById("output13").innerHTML = this.value;
+    });
+
+    // 14. Events (addEventListener runs alongside inline onclick)
+    document.getElementById("btn14").addEventListener("click", function () {
+      console.log("Clicked (from addEventListener)");
+    });
+
+    // 15. Button Click Counter
+    let c = 0;
+    document.getElementById("btn15").addEventListener("click", function () {
+      c++;
+      document.getElementById("count15").innerHTML = c;
+    });
+
+    // 16. Change Text on Mouse Over
+    document.getElementById("msg16").addEventListener("mouseover", function () {
+      this.innerHTML = "Mouse is over!";
+    });
+
+    // 17. Restore Text on Mouse Out
+    function mOver17(obj) {
+      obj.innerHTML = "Thank You";
+    }
+    function mOut17(obj) {
+      obj.innerHTML = "Mouse Over Me";
+    }
+
+    // 18. Change Color on Double Click
+    document.getElementById("box18").addEventListener("dblclick", function () {
+      this.style.color = "red";
+    });
+
+    // 19. Input Typing Event
+    document.getElementById("name19").addEventListener("input", function () {
+      document.getElementById("output19").innerHTML = this.value;
+    });
+
+    // 20. Change Text to Uppercase
+    document.getElementById("name20").addEventListener("keyup", function () {
+      this.value = this.value.toUpperCase();
+      document.getElementById("output20").innerHTML = this.value;
+    });
+
+    // 21. Disable Button After Click
+    document.getElementById("submit21").addEventListener("click", function () {
+      this.disabled = true;
+      this.innerHTML = "Submitted";
+    });
+
+    // 22. Page Load Event
+    window.addEventListener("load", function () {
+      document.getElementById("status22").innerHTML = "Page Loaded Successfully!";
+    });
+
+    // 23. Focus & Blur
+    let f = document.getElementById("field23");
+    f.addEventListener("focus", function () {
+      this.style.backgroundColor = "#999999";
+    });
+    f.addEventListener("blur", function () {
+      this.style.backgroundColor = "white";
+    });
+
+    // 24. Prevent Default Action
+    document.getElementById("myForm24").addEventListener("submit", function (e) {
+      e.preventDefault();
+      alert("Form submission stopped (page did not reload)");
+    });
+
+    // 25. Keyboard Event
+    document.addEventListener("keydown", function (e) {
+      console.log("Key pressed:", e.key);
+      document.getElementById("keyOutput25").innerHTML = "Last key pressed: <strong>" + e.key + "</strong>";
+    });
+
+    // 26. One Button, Multiple Events (FIXED)
+    let btn26 = document.getElementById("btn26");
+    let log26 = document.getElementById("log26");
+    btn26.addEventListener("click", () => (log26.innerHTML = "Status: Clicked"));
+    btn26.addEventListener("mouseover", () => (log26.innerHTML = "Status: Hovered"));
+    btn26.addEventListener("mouseout", () => (log26.innerHTML = "Status: Left"));
+
+    
+    
+
+  </script>
+</body>
+</html>
